@@ -1,0 +1,256 @@
+.question-display {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.question-header {
+  font-size: 18px;
+  font-weight: 700;
+  color: #6b7280;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.question-box {
+  position: relative;
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 25px;
+  border-left: 6px solid #f97316;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  cursor: help;
+  transition: all 0.3s ease;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.question-box:hover {
+  background: linear-gradient(135deg, #fff7ed, #fce7f3);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.2);
+}
+
+.scenario-icon-corner {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 32px;
+  opacity: 0.2;
+  color: #f97316;
+  transition: all 0.3s ease;
+}
+
+.question-box:hover .scenario-icon-corner {
+  opacity: 0.1;
+  transform: scale(1.2) rotate(10deg);
+}
+
+.hover-hint {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #ec4899;
+  background: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 2px solid #fce7f3;
+  font-weight: 600;
+  animation: pulse 2s ease-in-out infinite;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.question-text {
+  font-size: 22px;
+  color: #1f2937;
+  line-height: 1.6;
+  font-weight: 500;
+  text-align: center;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.question-text.hovering {
+  opacity: 0;
+}
+
+.spanish-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 247, 237, 0.98), rgba(252, 231, 243, 0.98));
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  border-left: 6px solid #ec4899;
+}
+
+.spanish-overlay.visible {
+  opacity: 1;
+}
+
+.spanish-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: #ec4899;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.spanish-text {
+  font-size: 20px;
+  color: #be185d;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.language-support {
+  background: linear-gradient(135deg, #fff7ed, #fef3c7);
+  border: 3px solid #f97316;
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.15);
+}
+
+.support-section {
+  margin-bottom: 20px;
+}
+
+.support-section:last-child {
+  margin-bottom: 0;
+}
+
+.support-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #c2410c;
+  margin-bottom: 12px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.starter-chips,
+.vocab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.starter-chip,
+.vocab-chip {
+  background: white;
+  padding: 10px 16px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.starter-chip {
+  border: 2px solid #f97316;
+}
+
+.vocab-chip {
+  border: 2px solid #ec4899;
+}
+
+.starter-chip:hover,
+.vocab-chip:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.chip-english {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 3px;
+}
+
+.chip-spanish {
+  font-size: 12px;
+  color: #6b7280;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.listening-reminder {
+  text-align: center;
+  font-size: 17px;
+  color: #374151;
+  padding: 20px;
+  background: linear-gradient(135deg, #fff7ed, #fed7aa);
+  border-radius: 15px;
+  border: 2px solid #fb923c;
+  font-weight: 600;
+  line-height: 1.5;
+  box-shadow: 0 4px 12px rgba(251, 146, 60, 0.2);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .question-box {
+    padding: 25px 20px;
+    min-height: 140px;
+  }
+
+  .question-text {
+    font-size: 18px;
+  }
+
+  .spanish-text {
+    font-size: 17px;
+  }
+
+  .language-support {
+    padding: 20px 15px;
+  }
+
+  .chip-english {
+    font-size: 14px;
+  }
+
+  .listening-reminder {
+    font-size: 15px;
+    padding: 16px;
+  }
+}

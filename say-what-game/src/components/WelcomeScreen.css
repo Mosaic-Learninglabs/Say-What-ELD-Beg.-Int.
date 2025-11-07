@@ -1,0 +1,237 @@
+.welcome-screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.welcome-content {
+  width: 100%;
+  max-width: 700px;
+  text-align: center;
+}
+
+.title-section {
+  margin-bottom: 50px;
+  animation: slideDown 0.6s ease-out;
+}
+
+.game-icon {
+  font-size: 64px;
+  color: #f97316;
+  margin-bottom: 20px;
+}
+
+.game-icon.bounce {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.game-title {
+  font-size: clamp(32px, 6vw, 56px);
+  font-weight: 800;
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.game-subtitle {
+  font-size: clamp(18px, 3vw, 24px);
+  color: #374151;
+  font-weight: 600;
+}
+
+.name-inputs {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 200px;
+  max-width: 250px;
+}
+
+.input-group label {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #1f2937;
+}
+
+.player1-input label {
+  color: #f97316;
+}
+
+.player2-input label {
+  color: #ec4899;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 18px;
+  border: 3px solid #e5e7eb;
+  border-radius: 15px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: white;
+  font-weight: 600;
+  text-align: center;
+}
+
+.input-group input:focus {
+  outline: none;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+}
+
+.player1-input input:focus {
+  border-color: #f97316;
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+}
+
+.player2-input input:focus {
+  border-color: #ec4899;
+  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+}
+
+.start-button {
+  padding: 20px 70px;
+  font-size: 28px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+.start-button:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(249, 115, 22, 0.5);
+}
+
+.start-button:active:not(:disabled) {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.start-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.instructions {
+  margin-top: 50px;
+  padding: 30px;
+  background: linear-gradient(135deg, #fff7ed, #fce7f3);
+  border-radius: 20px;
+  border: 3px solid #f97316;
+  animation: fadeIn 0.8s ease-out 0.6s both;
+}
+
+.instructions h3 {
+  font-size: 24px;
+  color: #f97316;
+  margin-bottom: 20px;
+  font-weight: 800;
+}
+
+.instruction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: left;
+}
+
+.instruction-item {
+  font-size: 16px;
+  color: #374151;
+  line-height: 1.6;
+  padding: 12px;
+  background: white;
+  border-radius: 10px;
+  border-left: 4px solid #ec4899;
+  transition: all 0.3s ease;
+}
+
+.instruction-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.instruction-item strong {
+  color: #f97316;
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .welcome-screen {
+    padding: 20px 15px;
+  }
+
+  .name-inputs {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .input-group {
+    max-width: 100%;
+  }
+
+  .start-button {
+    padding: 18px 50px;
+    font-size: 22px;
+  }
+
+  .instructions {
+    padding: 20px;
+  }
+}

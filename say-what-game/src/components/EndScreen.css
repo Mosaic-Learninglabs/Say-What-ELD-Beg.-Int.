@@ -1,0 +1,237 @@
+.end-screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.end-content {
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+  animation: zoomIn 0.6s ease-out;
+}
+
+.game-over-title {
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 900;
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 40px;
+  animation: bounce 1s ease-in-out;
+  line-height: 1.2;
+}
+
+.final-scores {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.final-score-card {
+  padding: 40px 30px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  min-width: 220px;
+  transition: all 0.3s ease;
+  position: relative;
+  animation: slideUp 0.6s ease-out;
+}
+
+.final-score-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.final-score-card.winner {
+  background: linear-gradient(135deg, #fbbf24, #fcd34d);
+  transform: scale(1.1);
+  box-shadow: 0 15px 40px rgba(251, 191, 36, 0.5);
+}
+
+.final-score-card.winner:hover {
+  transform: scale(1.12) translateY(-5px);
+}
+
+.winner-icon,
+.tie-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+  animation: spin 2s ease-in-out;
+}
+
+.winner-icon {
+  color: #f59e0b;
+}
+
+.tie-icon {
+  color: #ec4899;
+}
+
+.final-player-name {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 15px;
+  color: #1f2937;
+}
+
+.final-score-card.winner .final-player-name {
+  color: #92400e;
+}
+
+.final-player-score {
+  font-size: 56px;
+  font-weight: 900;
+  color: #f97316;
+  margin-bottom: 8px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.final-score-card.winner .final-player-score {
+  color: #92400e;
+}
+
+.points-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.final-score-card.winner .points-label {
+  color: #78350f;
+}
+
+.winner-announcement {
+  font-size: 36px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 40px;
+  animation: slideIn 0.6s ease-out 0.3s both;
+}
+
+.play-again-button {
+  padding: 22px 70px;
+  font-size: 28px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  animation: fadeIn 0.6s ease-out 0.5s both;
+}
+
+.play-again-button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(249, 115, 22, 0.5);
+}
+
+.play-again-button:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* Animations */
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .end-screen {
+    padding: 30px 15px;
+  }
+
+  .final-scores {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .final-score-card {
+    min-width: 100%;
+    padding: 30px 25px;
+  }
+
+  .final-score-card.winner {
+    transform: scale(1.05);
+  }
+
+  .winner-announcement {
+    font-size: 28px;
+  }
+
+  .play-again-button {
+    padding: 18px 50px;
+    font-size: 22px;
+  }
+}
